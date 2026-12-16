@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AD INTELLIGENCE
 
-## Getting Started
+Plataforma SaaS de inteligência competitiva de anúncios (Meta Ads: Facebook e Instagram).
+Registra anúncios observados, guarda o histórico, identifica padrões e gera oportunidades de marketing
+com evidências. Primeiro caso de uso: **Segurança do Trabalho (SST)**.
 
-First, run the development server:
+> Regra do projeto: nada de números inventados. Todo indicador vem de dados coletados e cada anúncio guarda a sua origem.
+
+## Status
+
+| Etapa | Conteúdo | Situação |
+|---|---|---|
+| 1 | Base: login, workspaces (organizações), papéis, RLS, logs | ✅ pronta |
+| 2 | Coleta: pesquisas salvas, captura manual, importação CSV, deduplicação, histórico | próxima |
+| 3 | Radar de anúncios e anúncios persistentes | — |
+| 4 | IA de criativos | — |
+| 5 | Inteligência competitiva | — |
+| 6 | Radar de tendências | — |
+| 7 | Oportunidades e relatórios | — |
+| 8 | Monitoramento automático | — |
+| 9 | Conector da API Meta e produção | — |
+
+Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e limites da Meta em [docs/META_API.md](docs/META_API.md).
+
+## Tecnologias
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Auth, RLS) · Zod · Vitest · Vercel
+
+## Como rodar no seu computador
+
+Pré‑requisitos: Node.js 22+ e um projeto Supabase (na nuvem ou local com Docker).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # preencha com a URL e a chave publishable do Supabase
+npm run dev                     # abre em http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Banco de dados
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+As tabelas e regras de segurança ficam em `supabase/migrations/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Supabase na nuvem:** instale a CLI (`npx supabase`), rode `npx supabase link --project-ref SEU_REF` e depois `npx supabase db push`.
+- **Supabase local (Docker):** `npx supabase start` aplica as migrations automaticamente.
 
-## Learn More
+No painel do Supabase, em *Authentication > URL Configuration*, coloque a URL do site em **Site URL** e
+adicione `https://SEU-SITE/auth/callback` em **Redirect URLs** (para o link de confirmação de e‑mail).
 
-To learn more about Next.js, take a look at the following resources:
+## Testes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test          # testes unitários (validações, rotas, logger)
+npm run test:db   # migrations + testes de isolamento entre organizações (RLS) num Postgres temporário
+npm run check     # lint + tipos + testes unitários
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run test:db` precisa do Postgres instalado (`initdb`/`pg_ctl`) **ou** da variável `DATABASE_URL`
+apontando para um Postgres vazio. O CI do GitHub roda tudo automaticamente em cada Pull Request.
 
-## Deploy on Vercel
+## Publicação (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Importe o repositório na Vercel.
+2. Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL`.
+3. Aplique as migrations no projeto Supabase de produção (`npx supabase db push`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estrutura
+
+```
+src/
+  app/(auth)/        login e cadastro
+  app/auth/          callback de e-mail e logout
+  app/app/           área logada (dashboard, onboarding, equipe)
+  components/        componentes de interface
+  lib/               Supabase, validações, logger, regras de rota
+  proxy.ts           renova sessão e protege /app
+supabase/migrations/ schema do banco + RLS
+tests/unit/          testes Vitest
+tests/db/            testes de RLS em SQL
+docs/                arquitetura e limites da Meta
+```
