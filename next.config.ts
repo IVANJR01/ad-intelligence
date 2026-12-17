@@ -10,6 +10,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Todas as páginas do app dependem da sessão do usuário (dados por
   // organização), então mantemos renderização dinâmica simples.
+  experimental: {
+    // Prints de criativos enviados pelo formulário (limite da Vercel: 4,5 MB).
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

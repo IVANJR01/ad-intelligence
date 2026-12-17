@@ -11,8 +11,8 @@ com evidências. Primeiro caso de uso: **Segurança do Trabalho (SST)**.
 | Etapa | Conteúdo | Situação |
 |---|---|---|
 | 1 | Base: login, workspaces (organizações), papéis, RLS, logs | ✅ pronta |
-| 2 | Coleta: pesquisas salvas, captura manual, importação CSV, deduplicação, histórico | próxima |
-| 3 | Radar de anúncios e anúncios persistentes | — |
+| 2 | Coleta: pesquisas prontas (SST, nichos gerais, ofertas black), captura manual, importação CSV, deduplicação, versões, observações, sinais de risco, "Em alta" | ✅ pronta |
+| 3 | Radar de anúncios e anúncios persistentes (filtros avançados, faixas configuráveis) | próxima |
 | 4 | IA de criativos | — |
 | 5 | Inteligência competitiva | — |
 | 6 | Radar de tendências | — |
@@ -20,7 +20,7 @@ com evidências. Primeiro caso de uso: **Segurança do Trabalho (SST)**.
 | 8 | Monitoramento automático | — |
 | 9 | Conector da API Meta e produção | — |
 
-Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e limites da Meta em [docs/META_API.md](docs/META_API.md).
+Como coletar: [docs/COLETA.md](docs/COLETA.md). Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e limites da Meta em [docs/META_API.md](docs/META_API.md).
 
 ## Tecnologias
 

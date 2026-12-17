@@ -2,9 +2,10 @@ import Link from "next/link";
 
 const NAV = [
   { href: "/app", label: "Dashboard", ready: true },
-  { href: "#", label: "Radar de anúncios", ready: false },
+  { href: "/app/searches", label: "Pesquisas", ready: true },
+  { href: "/app/ads", label: "Anúncios", ready: true },
+  { href: "/app/trending", label: "Em alta", ready: true },
   { href: "#", label: "Persistentes", ready: false },
-  { href: "#", label: "Tendências", ready: false },
   { href: "#", label: "Concorrentes", ready: false },
   { href: "#", label: "Oportunidades", ready: false },
   { href: "#", label: "Relatórios", ready: false },
