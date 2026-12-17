@@ -71,3 +71,14 @@ export function formToObject(form: FormData): Record<string, string> {
 export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Dados inválidos";
 }
+
+/** "Segurança do Trabalho" -> "seguranca-do-trabalho" */
+export function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 80);
+}
